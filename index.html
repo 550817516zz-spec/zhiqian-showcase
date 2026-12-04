@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f1">
+  <meta name="description" content="知问·迁学：面向学生自主学习的课程资料问答助手。">
+  <title>知问·迁学｜学生自主学习助手</title>
+  <style>
+    :root{--ink:#20332f;--green:#236b5c;--deep:#174c43;--mint:#e5f1e9;--paper:#f7f8f2;--line:#dfe7df;--muted:#74847b;--gold:#d8b76b;--white:#fff;--shadow:0 18px 55px rgba(36,61,48,.08)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.7}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .mark{display:grid;place-items:center;width:44px;height:44px;border-radius:16px;background:linear-gradient(145deg,#b8e0c4,#dce99c);font-size:23px;font-weight:900;color:var(--deep)}
+    .brand strong{display:block;font-size:17px;line-height:1.25}.brand small{color:var(--muted);font-size:11px}
+    .navlinks{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:13px}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--green)}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:13px;text-decoration:none;font-weight:750;font-size:13px;transition:.18s}
+    .button:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(36,61,48,.1)}.button.primary{background:var(--green);color:#fff;border-color:var(--green)}.button.ghost{background:#fff}
+    .notice{background:#fff8e8;border-bottom:1px solid #eee3c6;color:#6b5c38;font-size:12px}.notice .wrap{padding:9px 0}
+    .hero{padding:66px 0 54px;display:grid;grid-template-columns:1.03fr .97fr;gap:38px;align-items:center}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:850;letter-spacing:.08em}.eyebrow:before{content:"";width:26px;height:2px;background:var(--green)}
+    h1{font-size:clamp(38px,5.3vw,62px);line-height:1.13;letter-spacing:-.045em;margin:16px 0 17px;max-width:620px}
+    .lead{font-size:17px;line-height:1.8;color:#65766d;max-width:590px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}.chip{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);font-size:11px;color:#63746b}
+    .mock-wrap{position:relative}.mock-glow{position:absolute;inset:6% -4% -5% 12%;background:radial-gradient(circle at 70% 20%,#e2efc8,transparent 50%);filter:blur(12px);z-index:-1}
+    .mock{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+    .mock-top{height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0eb;font-size:12px}
+    .mock-brand{display:flex;align-items:center;gap:9px;font-weight:850}.mock-brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--mint);color:var(--green);font-style:normal;font-size:16px}
+    .course{border:1px solid var(--line);border-radius:9px;padding:6px 10px;color:#58695f;background:#fff}
+    .mock-body{display:grid;grid-template-columns:155px 1fr;min-height:320px}
+    .side{background:#eef2e9;padding:18px 12px}.side-label{font-size:10px;color:#8a988f;font-weight:800;margin:0 7px 9px}.side-item{padding:8px 9px;border-radius:10px;font-size:11px;color:#607168;margin:3px 0}.side-item.active{background:#fff;color:var(--green);font-weight:800}
+    .chat{padding:20px 21px;display:flex;flex-direction:column}.chat-kicker{font-size:10px;color:var(--green);font-weight:800}.chat h2{font-size:20px;line-height:1.35;margin:9px 0 5px}.chat-intro{font-size:11px;color:var(--muted);margin:0 0 20px}.bubble{max-width:90%;padding:11px 13px;border-radius:14px;font-size:11px;line-height:1.65;margin:5px 0}.bubble.user{align-self:flex-end;background:var(--mint)}.bubble.assistant{background:#f3f6f1;color:#53645b}.mock-note{font-size:9px;color:#89968e;margin-top:auto;padding-top:12px}
+    section{scroll-margin-top:90px}.section{padding:48px 0}.section.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .section-head{max-width:700px;margin-bottom:24px}.section-head .eyebrow{margin-bottom:10px}.section-head h2{font-size:clamp(25px,3.4vw,37px);line-height:1.25;margin:0 0 8px;letter-spacing:-.025em}.section-head p{color:var(--muted);font-size:14px;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;min-height:146px}.card .num{font-size:10px;color:var(--green);font-weight:900;letter-spacing:.08em}.card h3{font-size:15px;margin:9px 0 6px}.card p{font-size:12px;color:#6f7e75;margin:0}
+    .learning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.learn{border:1px solid var(--line);border-radius:16px;padding:16px 17px;background:#fff}.learn summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}.learn summary::-webkit-details-marker{display:none}.learn summary strong{font-size:14px}.learn summary span{font-size:10px;color:var(--green);background:var(--mint);padding:4px 9px;border-radius:99px}.learn p{font-size:12px;color:#64746b;margin:11px 0 0}.learn .prompt{margin-top:10px;padding:11px 12px;border-radius:11px;background:#f5f7f2;color:#43534b;font-size:11px;line-height:1.75}
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.step{position:relative;padding:15px 13px;border-radius:14px;background:#f1f6f1;border:1px solid var(--line)}.step b{display:block;color:var(--green);font-size:10px;letter-spacing:.08em}.step strong{display:block;font-size:13px;margin:5px 0}.step small{color:var(--muted);font-size:10px;line-height:1.55;display:block}
+    .architecture{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.node{padding:16px 13px;background:#fff;border:1px solid var(--line);border-radius:13px;text-align:center}.node b{display:block;color:var(--deep);font-size:12px}.node small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.arrow{display:none}
+    .boundary{margin-top:17px;padding:15px 17px;border-radius:14px;background:#fff8e8;border:1px solid #eee3c6;color:#665b42;font-size:12px;line-height:1.7}
+    .deliverables{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.deliverables a{background:#fff}
+    footer{padding:24px 0 32px;color:#89958e;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:17px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:42px}.mock-wrap{max-width:650px}.navlinks{gap:11px}.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:9px 0}.navlinks{width:100%;justify-content:space-between;font-size:11px;padding:0 2px 5px}.hero{gap:27px;padding:35px 0}.lead{font-size:15px}.mock-body{grid-template-columns:110px 1fr;min-height:300px}.side{padding:14px 8px}.side-item{font-size:10px;padding:8px 6px}.chat{padding:15px 12px}.chat h2{font-size:16px}.bubble{font-size:10px}.cards,.learning-grid{grid-template-columns:1fr}.card{min-height:0}.steps{grid-template-columns:repeat(2,1fr)}.architecture{grid-template-columns:repeat(2,1fr)}.section{padding:37px 0}.footer-row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="知问·迁学首页"><span class="mark">知</span><span><strong>知问 · 迁学</strong><small>学生自主学习助手</small></span></a>
+      <nav class="navlinks" aria-label="页面导航"><a href="#idea">项目理念</a><a href="#learning">学习方式</a><a href="#flow">使用流程</a><a href="#tech">技术方案</a></nav>
+    </div>
+  </header>
+  <div class="notice"><div class="wrap"><strong>展示页说明：</strong>这是项目介绍与界面结构展示，不提供在线 AI 对话。当前问答原型需在本机连接 StudyQA 与 AnythingLLM。</div></div>
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">领见启智 · 念创未来　/　人工智能化解决方案设计</div>
+        <h1>问问课程，<br>不止知道答案。</h1>
+        <p class="lead">知问·迁学是一款面向学生自主学习的课程问答助手。从课程资料出发，帮助学生理解概念、联系例子，再用新问题练习举一反三。</p>
+        <div class="hero-actions"><a class="button primary" href="#learning">浏览六种学习方式 ↓</a><a class="button ghost" href="设计创作说明.pdf" target="_blank" rel="noopener">查看设计创作 PDF ↗</a></div>
+        <div class="chips"><span class="chip">学生自主学习</span><span class="chip">课程资料问答</span><span class="chip">分步练习与反馈</span></div>
+      </div>
+      <div class="mock-wrap">
+        <div class="mock-glow"></div>
+        <div class="mock" aria-label="课程问答界面结构示意">
+          <div class="mock-top"><div class="mock-brand"><i>知</i> 知问 · 迁学</div><span class="course">当前课程：高等数学　⌄</span></div>
+          <div class="mock-body">
+            <aside class="side"><p class="side-label">学习方式</p><div class="side-item active">课程问答</div><div class="side-item">讲简单点</div><div class="side-item">举个例子</div><div class="side-item">相似练习</div><div class="side-item">举一反三</div><div class="side-item">检查答案</div></aside>
+            <div class="chat"><div class="chat-kicker">自主学习 · AI 问答</div><h2>今天想弄懂什么？</h2><p class="chat-intro">选择课程，围绕正在学的内容开始提问。</p><div class="bubble user">定积分为什么叫“带符号的累积量”？</div><div class="bubble assistant">对话回复由当前课程资料和模型配置生成。此处仅说明界面位置，不展示真实模型回答。</div><p class="mock-note">交互结构示意 · 非在线对话截图</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section white" id="idea"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">设计出发点</div><h2>从“找到答案”，走向“自己会用”</h2><p>把课程资料、理解支持和迁移练习连成一条学生可掌控的自学路径。</p></div>
+      <div class="cards">
+        <article class="card"><span class="num">01 / CONTEXT</span><h3>回答贴近正在学的课</h3><p>学生可以直接选择课程，并围绕该课程已导入的资料提问，降低知识脱离课堂语境的风险。</p></article>
+        <article class="card"><span class="num">02 / PRACTICE</span><h3>不给答案就结束</h3><p>学习方式从解释延伸到例子、相似练习和换情境练习，鼓励学生先尝试，再查看反馈。</p></article>
+        <article class="card"><span class="num">03 / BOUNDARY</span><h3>AI 辅助，判断由学生完成</h3><p>这是学生自学助手，不承担教师授课、备课、班级管理或自动成绩评价。</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="learning"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">六种学习方式</div><h2>按自己需要，换一种学法</h2><p>展开每一项可以看到一条演示提问。示例围绕高等数学“定积分”设计。</p></div>
+      <div class="learning-grid">
+        <details class="learn"><summary><strong>课程问答</strong><span>从资料找依据</span></summary><p>先给简明回答，再解释知识点；资料不足时明确说明。</p><div class="prompt">根据课程资料解释定积分为什么叫“带符号的累积量”，并说明它和原函数的关系。请用简体中文纯文本回答；公式用文字解释。</div></details>
+        <details class="learn"><summary><strong>讲简单点</strong><span>换种方式理解</span></summary><p>把概念换成更直观的说法，帮助建立第一层理解。</p><div class="prompt">把“将区间分成很多小段，把每段函数值乘以小段宽度再累加”讲简单点。请用函数 y=x 在 0 到 2 之间作直观说明，少用术语。</div></details>
+        <details class="learn"><summary><strong>举个例子</strong><span>联系具体情境</span></summary><p>用例子说明知识点如何使用，并指出可能的混淆之处。</p><div class="prompt">请根据课程资料里的例子，逐步解释函数 y=x 在 0 到 2 区间上的定积分为什么等于 2，并说明图像下方的三角形面积和定积分有什么关系。</div></details>
+        <details class="learn"><summary><strong>相似练习</strong><span>巩固刚学内容</span></summary><p>围绕同一知识点生成一道新题，先留给学生独立作答。</p><div class="prompt">请围绕定积分的几何意义，出一道与课程例题难度相近的新练习：求函数 y=2x 在 0 到 2 区间上的定积分。先只给题目，不要给答案。</div></details>
+        <details class="learn"><summary><strong>举一反三</strong><span>换个情境试试</span></summary><p>将同一概念放入新问题，练习迁移而非复述。</p><div class="prompt">请把“定积分表示带符号的累积量”迁移到图像位于 x 轴下方的情况，围绕函数 y=x 在 -2 到 0 区间设计一道新练习，让我判断定积分与几何面积的关系。只出题，不要解答。</div></details>
+        <details class="learn"><summary><strong>检查答案</strong><span>看懂对错和原因</span></summary><p>学生提交自己的思路后，助手指出合理处、需要改进处和下一步提示。</p><div class="prompt">题目：函数 y=x 在 -2 到 0 区间上，定积分与几何面积的关系是什么？我的作答：因为图像在 x 轴下方，所以定积分和几何面积都等于 -2。请检查我的作答，指出哪里需要改，并给我一个提示。</div></details>
+      </div>
+    </div></section>
+
+    <section class="section white" id="flow"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">使用流程</div><h2>五步开始一次自主学习</h2><p>课程由学生选择，资料由学生导入，AI 回应围绕学习者当前的问题展开。</p></div>
+      <div class="steps"><div class="step"><b>STEP 01</b><strong>选择课程</strong><small>进入已有课程或新建课程空间。</small></div><div class="step"><b>STEP 02</b><strong>准备资料</strong><small>上传自有讲义，或导入项目内的入门提要。</small></div><div class="step"><b>STEP 03</b><strong>提出问题</strong><small>选择问答、解释或举例模式。</small></div><div class="step"><b>STEP 04</b><strong>自己尝试</strong><small>完成相似练习或迁移练习。</small></div><div class="step"><b>STEP 05</b><strong>核对思路</strong><small>提交作答，获取解释性反馈。</small></div></div>
+      <div class="deliverables"><a class="button primary" href="设计创作说明.pdf" target="_blank" rel="noopener">打开设计创作说明 PDF ↗</a><a class="button ghost" href="演示提问清单.txt" target="_blank" rel="noopener">打开六种方式提问清单 ↗</a></div>
+    </div></section>
+
+    <section class="section" id="tech"><div class="wrap">
+      <div class="section-head"><div class="eyebrow">技术方案与边界</div><h2>课程资料检索，按学习目标组织回答</h2><p>当前原型通过本机服务连接 AnythingLLM 工作区。模型和嵌入服务由 AnythingLLM 配置决定。</p></div>
+      <div class="architecture"><div class="node"><b>学生端网页</b><small>选课、上传资料、选择学习方式</small></div><div class="node"><b>本机 Python 服务</b><small>转发问题、保护 Developer API Key</small></div><div class="node"><b>AnythingLLM 工作区</b><small>按课程检索已处理的资料</small></div><div class="node"><b>配置的语言模型</b><small>生成解释、练习或反馈</small></div></div>
+      <div class="boundary"><strong>在线演示状态：</strong>本 GitHub Pages 展示页是静态网页，不会连接你的本机 Python 服务或 AnythingLLM。要开放真实 AI 对话，需要另行部署后台和课程知识库，并在服务器端安全配置密钥；不要把密钥或未经授权的课程资料上传到公开仓库。</div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-row"><span>知问 · 迁学　|　学生自主学习助手</span><span>AI 提供思路与反馈，理解和判断由学生完成。</span></div></footer>
+</body>
+</html>
